@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de Reaan06</title>
+<meta name="description" content="Desarrollador de aplicaciones móviles y de escritorio multiplataforma. Rust, Flutter, Dart, Tauri, Electron, React Native, Expo, TypeScript, JavaScript, React, HTML y CSS.">
+<meta name="keywords" content="desarrollador móvil, desarrollador de escritorio, mobile developer, desktop developer, Rust, Flutter, Dart, Tauri, Electron, React Native, Expo, TypeScript, JavaScript, React, Node.js, HTML, CSS, Tailwind CSS, Vite, SQLite, Git, GPUI, Python, aplicaciones multiplataforma, inteligencia artificial, agentes de IA, AI agent harness, arneses de agentes, subagentes, agent skills, memoria de agentes, Claude Code, Claude Academy, AI Fluency">
+<meta name="author" content="Reaan06">
+<link rel="canonical" href="https://reaan06.github.io/portafolio/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://reaan06.github.io/portafolio/">
+<meta property="og:title" content="Reaan06 · Desarrollador de apps móviles y de escritorio">
+<meta property="og:description" content="Apps móviles y de escritorio con Rust, Flutter, Tauri y Electron, más las tecnologías web comunes.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","alternateName":"Reaan06","jobTitle":"Desarrollador de aplicaciones móviles y de escritorio","url":"https://github.com/Reaan06","sameAs":["https://github.com/Reaan06"],"knowsLanguage":"es","knowsAbout":["Rust","Flutter","Dart","Tauri","Electron","React Native","Expo","TypeScript","JavaScript","React","Node.js","HTML","CSS","Tailwind CSS","SQLite","Git","GPUI","Python","Desarrollo móvil","Desarrollo de escritorio","Agentes de IA","AI agent harness","Subagentes","Agent skills","Memoria de agentes"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: grafito profundo, texto marfil, ámbar de terminal como único acento.
+     Layout editorial: titular grande, dos proyectos alternados, archivo tabular. */
+  --bg:#0b0c0e;
+  --surface:#131418;
+  --surface-2:#1b1d22;
+  --line:rgba(236,234,228,.09);
+  --text:#ecebe6;
+  --muted:#9a9da6;
+  --accent:#ffb454;
+  --accent-ink:#1a1204;
+  --ok:#7fd4a0;
+  --teal:#7fd4c1;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,12,14,.72);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:500 14px var(--mono);letter-spacing:.02em;text-decoration:none}
+.brand span{color:var(--accent)}
+.nav a{font-size:14px;color:var(--muted);text-decoration:none;margin-left:28px;transition:color .2s}
+.nav a:hover{color:var(--text)}
+
+/* Portada */
+.hero{padding:128px 0 96px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:400 clamp(54px,9.5vw,120px)/.92 var(--display);letter-spacing:-.025em;margin:28px 0 36px;text-wrap:balance;max-width:13ch}
+h1 em{font-style:italic;color:var(--accent)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:56ch}
+.stats{display:flex;gap:56px;margin-top:72px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
+.stat b{display:block;font:400 56px/1 var(--display);letter-spacing:-.01em}
+.stat span{display:block;margin-top:10px;font:400 12px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* Proyectos destacados */
+.proj{padding:120px 0;border-top:1px solid var(--line)}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.proj.flip .proj-copy{order:2}
+.idx{font:400 13px var(--mono);color:var(--muted);letter-spacing:.04em}
+.app-head{display:flex;align-items:center;gap:18px;margin-top:20px}
+.app-head img{width:60px;height:60px;border-radius:15px;box-shadow:0 0 0 1px var(--line)}
+h2{font:400 clamp(46px,6vw,72px)/1 var(--display);letter-spacing:-.02em}
+.proj-copy > p{color:var(--muted);max-width:52ch;margin-top:24px}
+.feat{list-style:none;margin:32px 0 0;display:grid;gap:16px}
+.feat li{display:grid;grid-template-columns:8px 1fr;gap:16px;font-size:15px;color:var(--text)}
+.feat li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0}
+.tag{font:500 12px/1 var(--mono);padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;text-decoration:none;padding:12px 18px;border-radius:10px;border:1px solid var(--line);color:var(--text);transition:border-color .2s,color .2s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{color:var(--accent-ink);filter:brightness(1.07)}
+
+/* Maqueta de teléfono */
+.phone{justify-self:center;width:300px;aspect-ratio:9/19.5;border-radius:48px;background:#060607;padding:11px;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 50px 90px -30px rgba(0,0,0,.8)}
+.screen{height:100%;border-radius:38px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column;padding:14px 18px 16px}
+.sbar{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--muted);padding:6px 4px 14px}
+.screen h3{font:400 34px/1 var(--display);margin:4px 0 18px}
+.row{background:var(--surface-2);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.row .t{font:500 13px var(--mono)}
+.row .s{font-size:12px;color:var(--muted);margin-top:7px;display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.term{margin-top:auto;background:#08090a;border-radius:14px;padding:12px 14px;font:12px/1.7 var(--mono);color:#b9e4d6;border:1px solid var(--line)}
+.term .p{color:var(--accent)}
+.tabbar{display:flex;justify-content:space-around;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.tabbar i{width:24px;height:24px;border-radius:8px;background:var(--surface-2)}
+.tabbar i.on{background:var(--accent)}
+
+/* Maqueta de ventana */
+.window{width:100%;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 50px 90px -30px rgba(0,0,0,.8);overflow:hidden}
+.wbar{display:flex;align-items:center;gap:14px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0f1013}
+.lights{display:flex;gap:7px}
+.lights i{width:11px;height:11px;border-radius:50%;background:#34373f}
+.tabs{display:flex;gap:4px;min-width:0;overflow:hidden}
+.tabs span{font:500 12px/1 var(--mono);padding:8px 12px;border-radius:8px;color:var(--muted);white-space:nowrap}
+.tabs span.on{background:var(--surface-2);color:var(--text)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chip{font:500 11px/1 var(--mono);padding:7px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);display:inline-flex;gap:7px;align-items:center}
+.panes{display:grid;grid-template-columns:1.25fr 1fr;min-height:300px}
+.pane{padding:16px;font-size:13px;min-width:0}
+.pane + .pane{border-left:1px solid var(--line);background:#0d0e11}
+.bubble{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin-bottom:10px;color:var(--text)}
+.bubble.me{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.card-tool{border:1px solid rgba(255,180,84,.34);border-radius:10px;padding:10px 12px;font:12px/1.5 var(--mono);color:var(--muted);margin-bottom:10px}
+.card-tool b{color:var(--accent);font-weight:500}
+.mono{font:12px/1.75 var(--mono);color:#b9e4d6}
+.mono .g{color:var(--muted)}
+.composer{margin:0 14px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;background:var(--surface-2)}
+.cap{font:400 12px/1.5 var(--mono);color:var(--muted);margin-top:20px;text-align:center}
+
+/* Más proyectos */
+.more{padding:120px 0;border-top:1px solid var(--line)}
+.more-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.more-head p{color:var(--muted);max-width:44ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:56px}
+.card{background:var(--bg);padding:28px;display:flex;flex-direction:column;gap:12px;text-decoration:none;min-height:230px;transition:background .25s}
+.card:hover{background:var(--surface)}
+.card .k{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card h3{font:400 32px/1.02 var(--display);letter-spacing:-.01em;margin-top:6px}
+.card p{color:var(--muted);font-size:15px;line-height:1.55}
+.card .go{margin-top:auto;padding-top:14px;font:400 13px var(--mono);color:var(--muted);transition:color .2s}
+.card:hover .go{color:var(--accent)}
+
+/* Archivo */
+.archive{padding:120px 0;border-top:1px solid var(--line)}
+.archive h2{margin-bottom:12px}
+.archive > .wrap > p{color:var(--muted);max-width:56ch;margin-bottom:48px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:#0f1013}
+td a{color:var(--text);text-decoration:none;font-weight:500}
+td a:hover{color:var(--accent)}
+td.muted,td.num{color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font:500 11px/1 var(--mono);padding:6px 9px;border-radius:999px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.pill.hot{color:var(--accent);background:rgba(255,180,84,.1)}
+.note{font:400 12px/1.5 var(--mono);color:var(--muted);margin-top:18px}
+
+/* En desarrollo */
+.dev{padding:120px 0;border-top:1px solid var(--line)}
+.dev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:56px}
+.dev-item{background:var(--bg);padding:36px;display:flex;flex-direction:column;gap:14px}
+.dev-item h3{font:400 44px/1 var(--display);letter-spacing:-.015em}
+.dev-item .k{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.dev-item p{color:var(--muted);font-size:15px;line-height:1.6}
+.dev-item ul{list-style:none;display:grid;gap:10px;margin-top:4px}
+.dev-item li{display:grid;grid-template-columns:8px 1fr;gap:14px;font-size:15px}
+.dev-item li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px}
+.dev-item .tags{margin:8px 0 0}
+
+/* Habilidades */
+.skills{padding:120px 0;border-top:1px solid var(--line)}
+.skills .summary{color:var(--muted);max-width:68ch;margin-top:24px;font-size:17px}
+.skill-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:48px}
+.skill-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.skill-row h3{font:500 14px/1.5 var(--body);color:var(--text)}
+.skill-row p{color:var(--muted);font-size:15px}
+.skill-row strong{color:var(--text);font-weight:500}
+
+/* Contacto */
+footer{padding:120px 0 72px;border-top:1px solid var(--line)}
+footer h2{max-width:14ch}
+.foot-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.foot-meta{margin-top:72px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font:400 12px/1.5 var(--mono);color:var(--muted)}
+
+/* Movimiento: visible en reposo; solo una entrada suave al cargar */
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Responsivo */
+@media (max-width:960px){
+  .proj-grid{grid-template-columns:1fr;gap:64px}
+  .proj.flip .proj-copy{order:0}
+  .phone{width:280px}
+  .cards{grid-template-columns:1fr 1fr}
+  .skill-list{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .nav a:not(:last-child){display:none}
+  .hero{padding:88px 0 72px}
+  .stats{gap:32px}
+  .stat b{font-size:44px}
+  .cards{grid-template-columns:1fr}
+  .panes{grid-template-columns:1fr}
+  .pane + .pane{border-left:0;border-top:1px solid var(--line)}
+  .proj,.more,.archive,.dev,.skills{padding:88px 0}
+  .dev-grid{grid-template-columns:minmax(0,1fr)}
+  .dev-item{padding:28px}
+  .skill-row{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">reaan<span>06</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#movil">Móvil</a>
+      <a href="#escritorio">Escritorio</a>
+      <a href="#desarrollo">En desarrollo</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#mas">Más proyectos</a>
+      <a href="#archivo">Archivo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- Portada -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <p class="eyebrow rise">Desarrollador de apps móviles y de escritorio</p>
+    <h1 class="rise d1">Apps móviles y de escritorio, <em>de punta a punta.</em></h1>
+    <p class="lead rise d2">Diseño y construyo aplicaciones para el teléfono y la computadora con Rust, Flutter, Tauri y Electron, además de las tecnologías web de siempre: TypeScript, JavaScript, React, HTML y CSS. Uso núcleos en Rust cuando el rendimiento o la seguridad lo piden. Aquí están mis dos proyectos principales, lo que tengo en desarrollo y el resto de mi código público.</p>
+    <div class="stats rise d3">
+      <div class="stat"><b>2</b><span>Apps principales</span></div>
+      <div class="stat"><b>12</b><span>Repositorios públicos</span></div>
+      <div class="stat"><b>4</b><span>Stack principal: Rust, Flutter, Tauri, Electron</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Móvil -->
+<section class="proj" id="movil">
+  <div class="wrap proj-grid">
+    <div class="proj-copy">
+      <p class="idx">01 — Móvil</p>
+      <div class="app-head">
+        <img src="icons/gentle-movil.png" width="60" height="60" alt="Icono de Gentle Movil">
+        <h2>Gentle Movil</h2>
+      </div>
+      <p>Una app móvil que conecta tu teléfono o tablet con un agente de programación que corre en tu PC. Escaneas un código QR para emparejar; después, la app entra por SSH con una clave, sin contraseña, y abre un túnel seguro hacia el agente.</p>
+      <ul class="feat">
+        <li>Emparejamiento por QR. Tras el primer enlace, las conexiones usan solo la clave ed25519 del teléfono.</li>
+        <li>Modo local: Node y gentle-ai viajan dentro del APK como librerías nativas, así que funcionan sin PC.</li>
+        <li>Git local con gitoxide, compilado en el núcleo Rust, sin ejecutar binarios externos.</li>
+        <li>Actualizaciones de la capa de interfaz por OTA con EAS Update, sin pasar por la tienda.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">Rust</span><span class="tag">russh</span><span class="tag">gitoxide</span><span class="tag">SQLite</span><span class="tag">EAS Update</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Reaan06/Gentle-Movil">Ver en GitHub →</a>
+      </div>
+    </div>
+
+    <div class="rise" aria-hidden="false">
+      <div class="phone" role="img" aria-label="Maqueta de la pantalla de sesiones de Gentle Movil">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><span>● ● ▮</span></div>
+          <h3>Sesiones</h3>
+          <div class="row"><div class="t">gentle-shell · main</div><div class="s"><span class="dot" style="background:var(--ok)"></span>Trabajando</div></div>
+          <div class="row"><div class="t">migración-auth</div><div class="s"><span class="dot" style="background:var(--accent)"></span>Necesita tu respuesta</div></div>
+          <div class="row"><div class="t">revisión PR #42</div><div class="s"><span class="dot" style="background:#5b5f69"></span>Listo</div></div>
+          <div class="term"><div><span class="p">$</span> pi --mode rpc</div><div class="g">conectado por túnel SSH</div></div>
+          <div class="tabbar"><i class="on"></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="cap">Maqueta ilustrativa construida con el diseño de la app. No son capturas de pantalla.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Escritorio -->
+<section class="proj flip" id="escritorio">
+  <div class="wrap proj-grid">
+    <div class="proj-copy">
+      <p class="idx">02 — Escritorio</p>
+      <div class="app-head">
+        <img src="icons/gentle-shell-gpui.png" width="60" height="60" alt="Icono de gentle-shell-gpui">
+        <h2>gentle-shell-gpui</h2>
+      </div>
+      <p>Una app de escritorio nativa, escrita en Rust con GPUI, que pone Gentle Shell en una ventana en lugar de una terminal. Cada pestaña lanza Gentle Shell y se comunica con él por el protocolo RPC de Pi, así que las extensiones y la memoria funcionan igual que en la terminal.</p>
+      <ul class="feat">
+        <li>Espacios de trabajo con su propia carpeta y pestañas. Un punto en el selector avisa qué agente trabaja o necesita respuesta.</li>
+        <li>Paneles en mosaico: agente, terminal o archivo, con ⌘D para dividir el panel enfocado.</li>
+        <li>Diseño de cristal translúcido con temas, y diálogos nativos para las preguntas del agente.</li>
+        <li>Espacio de trabajo en Cargo con tres crates: núcleo puro, cliente RPC e interfaz. Scripts de empaquetado para Linux, macOS y Windows.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Rust</span><span class="tag">GPUI</span><span class="tag">GPUI Kit</span><span class="tag">Cargo workspace</span><span class="tag">RPC JSONL</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Reaan06/gentle-shell-gpui">Ver en GitHub →</a>
+      </div>
+    </div>
+
+    <div class="rise d1">
+      <div class="window" role="img" aria-label="Maqueta de la ventana de gentle-shell-gpui con pestañas, espacios de trabajo y paneles">
+        <div class="wbar">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="tabs"><span class="on">agente</span><span>terminal</span><span>archivos</span></div>
+        </div>
+        <div class="chips">
+          <span class="chip"><span class="dot" style="background:var(--accent)"></span>api · necesita respuesta</span>
+          <span class="chip"><span class="dot" style="background:var(--ok)"></span>ui · trabajando</span>
+          <span class="chip">docs</span>
+        </div>
+        <div class="panes">
+          <div class="pane">
+            <div class="bubble">Ajusta el manejador de sesiones para reintentar la conexión.</div>
+            <div class="card-tool"><b>edit</b> src/session/retry.rs<br>+18 −4 · pendiente de tu revisión</div>
+            <div class="bubble me">¿Y las pruebas?</div>
+            <div class="bubble">cargo test: 42 pasan, 0 fallan.</div>
+          </div>
+          <div class="pane">
+            <div class="mono"><span class="g">~/api/src</span><br>├ session/<br>│ ├ retry.rs <span class="g">M</span><br>│ └ mod.rs<br>├ rpc/<br>└ main.rs</div>
+          </div>
+        </div>
+        <div class="composer">Pide algo a Gentle Shell…</div>
+      </div>
+      <p class="cap">Maqueta ilustrativa basada en el diseño descrito en el repositorio. No son capturas de pantalla.</p>
+    </div>
+  </div>
+</section>
+
+<!-- En desarrollo -->
+<section class="dev" id="desarrollo" aria-labelledby="t-desarrollo">
+  <div class="wrap">
+    <div class="more-head">
+      <div>
+        <p class="idx">03 — En desarrollo</p>
+        <h2 id="t-desarrollo" style="margin-top:16px">Proyectos en desarrollo</h2>
+      </div>
+      <p>Dos proyectos privados en los que trabajo ahora. Por el momento no muestro capturas, código ni enlaces de ellos.</p>
+    </div>
+    <div class="dev-grid">
+      <article class="dev-item">
+        <span class="k">Móvil · Backend · En equipo</span>
+        <h3>Vita</h3>
+        <p>Una app de fitness que desarrollo junto a otras personas. Mi parte está en el backend, escrito en Rust, y en su conexión con la app móvil hecha en Flutter.</p>
+        <ul>
+          <li>Backend en Rust para la lógica y los datos de la app.</li>
+          <li>Integración entre el núcleo en Rust y la interfaz en Flutter y Dart.</li>
+          <li>Trabajo colaborativo con control de versiones en Git y GitHub.</li>
+        </ul>
+        <div class="tags"><span class="tag">Rust</span><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Git</span></div>
+      </article>
+      <article class="dev-item">
+        <span class="k">Web · Escritorio · Móvil · IA</span>
+        <h3>UniNote</h3>
+        <p>Mi proyecto propio: una app de organización para estudiantes e instituciones educativas, como colegios, universidades e institutos. Incluye un tutor de inteligencia artificial que ayuda a estudiar sin dar las respuestas.</p>
+        <ul>
+          <li>Pensada para tres plataformas: web, escritorio y móvil.</li>
+          <li>Roles para estudiantes, profesores y administradores de cada institución.</li>
+          <li>El primer piloto apunta a colegios y universidades.</li>
+        </ul>
+        <div class="tags"><span class="tag">Multiplataforma</span><span class="tag">IA aplicada a la educación</span><span class="tag">Diseño de producto</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Habilidades -->
+<section class="skills" id="habilidades" aria-labelledby="t-habilidades">
+  <div class="wrap">
+    <p class="idx">04 — Habilidades</p>
+    <h2 id="t-habilidades" style="margin-top:16px">Habilidades técnicas</h2>
+    <p class="summary">Desarrollador de software enfocado en aplicaciones móviles y de escritorio multiplataforma. Mi stack principal es <strong>Rust</strong>, <strong>Flutter</strong>, <strong>Tauri</strong> y <strong>Electron</strong>, junto con <strong>TypeScript</strong>, <strong>JavaScript</strong>, <strong>React</strong>, <strong>HTML</strong> y <strong>CSS</strong> para la web. Uso la inteligencia artificial a un nivel avanzado: manejo <strong>arneses de agentes de IA</strong>, <strong>skills</strong>, <strong>subagentes</strong>, arneses autoentrenables y la memoria nativa del arnés.</p>
+    <div class="skill-list">
+      <div class="skill-row"><h3>Lenguajes</h3><p>Rust, Dart, TypeScript, JavaScript, Python, HTML5, CSS3, SQL, Lua</p></div>
+      <div class="skill-row"><h3>Desarrollo móvil</h3><p>Flutter, Dart, React Native, Expo, EAS Update, Android</p></div>
+      <div class="skill-row"><h3>Desarrollo de escritorio</h3><p>Tauri, Electron, Rust, GPUI, apps nativas para Linux, macOS y Windows</p></div>
+      <div class="skill-row"><h3>Desarrollo web</h3><p>React, Vite, Tailwind CSS, Node.js, npm, Three.js, Framer Motion</p></div>
+      <div class="skill-row"><h3>Backend y datos</h3><p>Backend en Rust, integración de Rust con Flutter, APIs, RPC con JSONL, SQLite, SSH</p></div>
+      <div class="skill-row"><h3>Herramientas</h3><p>Git, GitHub, Cargo, gitoxide, Linux (Arch Linux), Hyprland</p></div>
+      <div class="skill-row"><h3>IA aplicada al desarrollo</h3><p>Uso avanzado de IA, arneses de agentes de IA (AI agent harness), skills para agentes (agent skills), subagentes (subagents), arnés autoentrenable (self-improving harness), memoria nativa del arnés (agent memory), agentes de programación</p></div>
+      <div class="skill-row"><h3>Idiomas</h3><p>Español</p></div>
+    </div>
+    <h3 id="certificaciones" style="font:400 32px/1.05 var(--display);margin-top:64px">Certificaciones</h3>
+    <div class="skill-list">
+      <div class="skill-row"><h3>Claude Academy</h3><p><strong>Claude Code 101</strong> · insignia</p></div>
+      <div class="skill-row"><h3>Claude Academy</h3><p><strong>Claude 101</strong> · insignia</p></div>
+      <div class="skill-row"><h3>Claude Academy</h3><p><strong>AI Fluency for Builders</strong> · insignia</p></div>
+      <div class="skill-row"><h3>IBM SkillsBuild</h3><p><strong>Fundamentos de Ciberseguridad</strong> · abril de 2026</p></div>
+      <div class="skill-row"><h3>BIG school</h3><p><strong>Desarrollo con IA: de 0 a Producción</strong> · certificado de iniciación, 6 horas · marzo de 2026</p></div>
+      <div class="skill-row"><h3>Revolutia AI</h3><p><strong>Competencias iniciales en IA</strong> · febrero de 2026</p></div>
+      <div class="skill-row"><h3>Curso</h3><p><strong>Herdr: domina la terminal y tus agentes</strong> · septiembre de 2026</p></div>
+      <div class="skill-row"><h3>Curso</h3><p><strong>Obsidian: Tu Segundo Cerebro con IA</strong> · septiembre de 2026</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Más proyectos -->
+<section class="more" id="mas">
+  <div class="wrap">
+    <div class="more-head">
+      <div>
+        <p class="idx">05 — Más proyectos</p>
+        <h2 style="margin-top:16px">Herramientas, skills y web</h2>
+      </div>
+      <p>Trabajo de apoyo para apps: skills para agentes, interfaces Flutter, herramientas de línea de comandos y sitios web.</p>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://github.com/Reaan06/reaan-dots">
+        <span class="k">Escritorio · Linux</span>
+        <h3>reaan-dots</h3>
+        <p>Configuración de Hyprland 0.56 para Arch Linux, escrita en Lua, con instalación por script.</p>
+        <span class="go">github.com/Reaan06/reaan-dots →</span>
+      </a>
+      <a class="card" href="https://github.com/Reaan06/flutter-screenshot-to-code">
+        <span class="k">Móvil · IA</span>
+        <h3>Captura a Flutter</h3>
+        <p>Skill que convierte capturas de interfaces móviles y web en código Flutter con Material 3 y Cupertino.</p>
+        <span class="go">github.com/Reaan06/flutter-screenshot-to-code →</span>
+      </a>
+      <a class="card" href="https://github.com/Reaan06/cascabel">
+        <span class="k">TypeScript · IA</span>
+        <h3>cascabel</h3>
+        <p>Extensión para Pi que elige el modelo y el esfuerzo de razonamiento según la dificultad de cada tarea.</p>
+        <span class="go">github.com/Reaan06/cascabel →</span>
+      </a>
+      <a class="card" href="https://github.com/Reaan06/Loci">
+        <span class="k">Python · CLI</span>
+        <h3>Loci</h3>
+        <p>Paquete local-first con notas, recordatorios y un bot de Telegram, con SQLite como única fuente de verdad.</p>
+        <span class="go">github.com/Reaan06/Loci →</span>
+      </a>
+      <a class="card" href="https://github.com/Reaan06/gentle-ai-landing">
+        <span class="k">Web · React</span>
+        <h3>Gentle-AI landing</h3>
+        <p>Página de presentación con React 19, Vite, Tailwind CSS 4, Three.js y Framer Motion.</p>
+        <span class="go">github.com/Reaan06/gentle-ai-landing →</span>
+      </a>
+      <a class="card" href="https://github.com/Reaan06/fitness-knowledge">
+        <span class="k">Node · CLI</span>
+        <h3>fitness-knowledge</h3>
+        <p>Paquete npm con una base de conocimiento de fitness basada en evidencia, en 25 módulos.</p>
+        <span class="go">github.com/Reaan06/fitness-knowledge →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Archivo -->
+<section class="archive" id="archivo">
+  <div class="wrap">
+    <p class="idx">06 — Archivo</p>
+    <h2 style="margin-top:16px">Todos los repositorios públicos</h2>
+    <p>Lista completa de mi código público, ordenada por actividad reciente. Los repositorios privados no aparecen aquí.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Repositorio</th><th>Área</th><th>Lenguaje</th><th>Última actividad</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://github.com/Reaan06/Gentle-Movil">Gentle-Movil</a></td><td><span class="pill hot">Móvil</span></td><td class="muted">TypeScript, Rust</td><td class="num">7 dic 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/gentle-shell-gpui">gentle-shell-gpui</a></td><td><span class="pill hot">Escritorio</span></td><td class="muted">Rust</td><td class="num">11 dic 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/Reaan06.github.io">Reaan06.github.io</a></td><td><span class="pill">Web</span></td><td class="muted">HTML</td><td class="num">11 dic 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/cascabel">cascabel</a></td><td><span class="pill">IA · Herramienta</span></td><td class="muted">TypeScript</td><td class="num">12 nov 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/gentle-design-skill">gentle-design-skill</a></td><td><span class="pill">Skill · Diseño</span></td><td class="muted">HTML, Markdown, Python</td><td class="num">10 nov 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/devops-skill">devops-skill</a></td><td><span class="pill">Skill · DevOps</span></td><td class="muted">Markdown, JavaScript</td><td class="num">4 nov 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/Loci">Loci</a></td><td><span class="pill">CLI</span></td><td class="muted">Python</td><td class="num">7 oct 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/reaan-dots">reaan-dots</a></td><td><span class="pill hot">Escritorio · Linux</span></td><td class="muted">Lua, Python</td><td class="num">26 sep 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/skill-plan-produccion">skill-plan-produccion</a></td><td><span class="pill">Skill · Planificación</span></td><td class="muted">Markdown</td><td class="num">24 sep 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/fitness-knowledge">fitness-knowledge</a></td><td><span class="pill">CLI</span></td><td class="muted">JavaScript</td><td class="num">8 jul 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/gentle-ai-landing">gentle-ai-landing</a></td><td><span class="pill">Web</span></td><td class="muted">TypeScript</td><td class="num">7 jul 2026</td></tr>
+          <tr><td><a href="https://github.com/Reaan06/flutter-screenshot-to-code">flutter-screenshot-to-code</a></td><td><span class="pill hot">Móvil · Flutter</span></td><td class="muted">Markdown</td><td class="num">1 jul 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Lenguajes: los principales que contienen los archivos de cada repositorio. Fechas: última actividad registrada.</p>
+  </div>
+</section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <p class="idx">07 — Contacto</p>
+    <h2 style="margin-top:16px">Hablemos de tu próxima app.</h2>
+    <div class="foot-links">
+      <a class="btn primary" href="https://github.com/Reaan06">GitHub · Reaan06 →</a>
+      <a class="btn" href="https://github.com/Reaan06/Gentle-Movil">Gentle Movil</a>
+      <a class="btn" href="https://github.com/Reaan06/gentle-shell-gpui">gentle-shell-gpui</a>
+    </div>
+    <div class="foot-meta">
+      <span>Portafolio hecho con HTML y CSS, sin frameworks.</span>
+      <span>Actualizado en diciembre de 2026.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
